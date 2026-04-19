@@ -18,7 +18,7 @@ const Signup = () => {
 
         setLoading(true);
         try {
-            const response = await axios.post('http://localhost:8080/api/auth/signup', {
+            const response = await axios.post('https://reco-backend-ls1t.onrender.com/api/auth/signup', {
                 username: username.trim(),
                 password: password // Keep password spaces if user intended
             });

@@ -16,7 +16,7 @@ const Login = () => {
 
         try {
             // Updated endpoint to match the AuthController we'll set up
-            const response = await axios.post('http://localhost:8080/api/auth/login', {
+            const response = await axios.post('https://reco-backend-ls1t.onrender.com/api/auth/login', {
                 username: username,
                 password: password
             });

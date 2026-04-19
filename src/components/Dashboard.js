@@ -32,7 +32,7 @@ const Dashboard = () => {
             // Viewing rankings is public, but we pass headers if available
             // so the backend knows which posts we've already liked
             const config = { headers: getAuthHeader() };
-            const res = await axios.get("http://localhost:8080/api/recommendations", config);
+            const res = await axios.get("https://reco-backend-ls1t.onrender.com/api/recommendations", config);
             setRecommendations(res.data);
         } catch (err) {
             console.error("Fetch failed", err);
@@ -56,7 +56,7 @@ const Dashboard = () => {
         e.preventDefault();
         if (!isLoggedIn) return alert("Please log in to post!");
         try {
-            await axios.post("http://localhost:8080/api/recommendations", newRec, {
+            await axios.post("https://reco-backend-ls1t.onrender.com/api/recommendations", newRec, {
                 headers: getAuthHeader()
             });
             setNewRec({ topic: '', content: '' });
@@ -73,7 +73,7 @@ const Dashboard = () => {
         setLikingId(id); // Trigger Pop Animation
 
         try {
-            const res = await axios.post(`http://localhost:8080/api/recommendations/${id}/like`, {}, {
+            const res = await axios.post(`https://reco-backend-ls1t.onrender.com/api/recommendations/${id}/like`, {}, {
                 headers: getAuthHeader()
             });
 
@@ -95,7 +95,7 @@ const Dashboard = () => {
         setAiLoading(true);
         setAiResult('');
         try {
-            const res = await axios.get(`http://localhost:8080/api/ai/explain?topic=${aiSearch}`);
+            const res = await axios.get(`https://reco-backend-ls1t.onrender.com/api/ai/explain?topic=${aiSearch}`);
             setAiResult(res.data.explanation);
         } catch (err) {
             setAiResult("AI service is currently busy. Please try again later.");
